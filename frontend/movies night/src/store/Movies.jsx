@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 export const MovieContext = createContext()
 
-function Movies({children}) {
+export function Movies({children}) {
     const [movies , setMovies] = useState([])
     const [search , setSearch] = useState('')
     const [error , setError] = useState(null)
@@ -14,8 +14,8 @@ function Movies({children}) {
         const getMovies = async () =>{
             try{
                 const resolt = await fetch('http://localhost:3015/movies')
-                const data = await resolt.json()
-                setMovies(data)
+                const data = await resolt.json()        
+                setMovies(data.data)
             }catch(error){
                     setError(error)
             }
@@ -35,4 +35,4 @@ function Movies({children}) {
   )
 }
 
-export default Movies
+
